@@ -1,0 +1,22 @@
+services:
+  samba:
+    image: dperson/samba
+    container_name: samba
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    ports:
+      - "139:139"
+      - "445:445"
+    environment:
+      - TZ=America/Chicago
+      - WORKGROUP=WORKGROUP
+      # user;password (optional, good for security)
+      - USER=nasuser;naspassword
+      # name;path;browsable;readonly;guest;users;admins;writelist;comment
+      - SHARE=storage;/mount;yes;no;no;nasuser;nasuser;nasuser;My NAS Storage
+      - PERMISSIONS=true
+      - "GLOBAL=min protocol = SMB2"
+      - "GLOBAL2=vfs objects = catia fruit streams_xattr"
+    volumes:
+      - ./storage:/mount
